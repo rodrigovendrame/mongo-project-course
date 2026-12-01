@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 
 import com.cursorodrigo.workshopmongo.domain.User;
+import com.cursorodrigo.workshopmongo.dto.UserDTO;
 import com.cursorodrigo.workshopmongo.repository.UserRepository;
 import com.cursorodrigo.workshopmongo.services.exception.ObjectNotFoundException;
 
@@ -26,5 +27,13 @@ public class UserService {
 	        throw new ObjectNotFoundException("Objeto não encontrado");
 	    }
 	    return user;
+	}
+	
+	public User insert(User obj) {
+		return repo.insert(obj);
+	}
+	
+	public User fromDTO(UserDTO objDto) {
+		return new User(objDto.getId(), objDto.getName(), objDto.getEmail());
 	}
 }
