@@ -9,8 +9,9 @@ import org.springframework.context.annotation.Configuration;
 
 import com.cursorodrigo.workshopmongo.domain.Post;
 import com.cursorodrigo.workshopmongo.domain.User;
-import com.cursorodrigo.workshopmongo.repository.UserRepository;
+import com.cursorodrigo.workshopmongo.dto.AuthorDTO;
 import com.cursorodrigo.workshopmongo.repository.PostRepository;
+import com.cursorodrigo.workshopmongo.repository.UserRepository;
 
 @Configuration
 public class Instantiation implements CommandLineRunner {
@@ -39,8 +40,8 @@ public class Instantiation implements CommandLineRunner {
 
         userRepository.saveAll(Arrays.asList(maria, alex, bob));
 
-        Post post1 = new Post(null, sdf.parse("21/03/2018"),"Partiu viagem!", "Vou viajar para São Paulo. Abraços!", maria);
-        Post post2 = new Post(null, sdf.parse("23/03/2018"),"Bom dia!", "Acorde feliz hoje!", maria);
+        Post post1 = new Post(null, sdf.parse("21/03/2018"),"Partiu viagem!", "Vou viajar para São Paulo. Abraços!", new AuthorDTO(maria));
+        Post post2 = new Post(null, sdf.parse("23/03/2018"),"Bom dia!", "Acorde feliz hoje!", new AuthorDTO(maria));
 
         postRepository.saveAll(Arrays.asList(post1, post2));
     }
